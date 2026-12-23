@@ -1,0 +1,193 @@
+@font-face { font-family: "SRM Baumans"; src: url(../fonts/baumans-latin-400-normal.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "SRM K2D"; src: url(../fonts/k2d-thai-400-normal.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: "SRM Barlow"; font-weight: 500; src: url(../fonts/barlow-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "SRM Barlow"; font-weight: 600; src: url(../fonts/barlow-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "SRM Plex Thai"; font-weight: 500; src: url(../fonts/ibm-plex-sans-thai-thai-500-normal.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+@font-face { font-family: "SRM Plex Thai"; font-weight: 600; src: url(../fonts/ibm-plex-sans-thai-thai-600-normal.woff2) format("woff2"); unicode-range: U+0E01-0E5B, U+200C-200D, U+25CC; }
+
+@font-face { font-family: "SRM Oswald"; font-weight: 600; src: url(../fonts/oswald-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "SRM Archivo Narrow"; font-weight: 500; src: url(../fonts/archivo-narrow-latin-500-normal.woff2) format("woff2"); }
+
+/* --srm-hot, on-hot, deep, fog, stone and link are set from the acting character's colour */
+#srp-radial {
+  --ink: #1e2829; --soft: #41585a; --night: #111111;
+  --display: "SRM Baumans", "SRM K2D", system-ui, sans-serif; --body: "SRM Barlow", "SRM Plex Thai", system-ui, sans-serif;
+  --ease: cubic-bezier(.16, 1, .3, 1); --snap: linear(0, .5 10%, 1.14 24%, .93 40%, 1.03 58%, .99 76%, 1);
+  position: fixed; inset: 0; z-index: 95; overflow: hidden; pointer-events: none; user-select: none; color: var(--ink); font: 500 14px/19px var(--body); text-shadow: none;
+  .srm-dim { position: absolute; inset: 0; background: rgb(17 17 17 / .42); visibility: hidden; }
+  .srm-at { position: absolute; left: 0; top: 0; transform-origin: 0 0; visibility: hidden; }
+  &:is(.open, .out, .fire) :is(.srm-dim, .srm-at) { visibility: visible; }
+  svg { position: absolute; left: 0; top: 0; overflow: visible; max-width: none; }
+  .srm-disc { width: 1px; height: 1px; }
+  .srm-say { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  /* the disc */
+  #srm-fog rect { fill: var(--srm-fog); } #srm-hatch rect { fill: var(--srm-deep); opacity: .34; }
+  .srm-ghost, .srm-fan .print { fill: var(--srm-deep); opacity: .62; }
+  .wedge { transition: transform 200ms var(--snap); }
+  .wedge .face { fill: url(#srm-fog); }
+  .wedge text { font: 400 16px/1 var(--display); fill: var(--ink); text-anchor: middle; } .wedge text.long { font-size: 14px; }
+  .wedge text.small { font-size: 14px; } .wedge text.small.long { font-size: 12.5px; } .wedge text.small.dense { font-size: 11.5px; }
+  .wedge .ico { stroke: var(--ink); fill: none; stroke-width: 2.2; stroke-linecap: square; } .wedge .ico .f { fill: var(--ink); stroke: none; }
+  .wedge .deeper { fill: var(--ink); } .wedge.lit .deeper { fill: #fff; } .wedge.hot .deeper { fill: var(--srm-on-hot); }
+  .wedge .hatch { fill: url(#srm-hatch); opacity: 0; } .wedge:is(.off, .empty) .hatch { opacity: 1; }
+  .wedge:is(.off, .empty) .ico { stroke: #4c6668; } .wedge.off .ico .f { fill: #4c6668; } .wedge.off text { fill: var(--soft); }
+  .wedge.warn:not(.hot) .ico { stroke: #4c6668; } .wedge.warn:not(.hot) .ico .f { fill: #4c6668; } .wedge.warn:not(.hot) text { fill: var(--soft); }   /* usable, but something is missing */
+  .wedge.hot .face { fill: var(--srm-hot); } .wedge.hot text { fill: var(--srm-on-hot); } .wedge.hot .ico { stroke: var(--srm-on-hot); } .wedge.hot .ico .f { fill: var(--srm-on-hot); }
+  .wedge.lit .face { fill: var(--srm-deep); } .wedge.lit text { fill: #fff; } .wedge.lit .ico { stroke: #fff; } .wedge.lit .ico .f { fill: #fff; }
+  .wedge.lit.hot .face { fill: var(--srm-hot); } .wedge.lit.hot text { fill: var(--srm-on-hot); } .wedge.lit.hot .ico { stroke: var(--srm-on-hot); }
+  .wedge:is(.off, .empty).hot { .face { fill: var(--soft); } .hatch { opacity: 0; } text { fill: #fff; } .ico { stroke: #fff; } .ico .f { fill: #fff; } }
+  .srm-arc path:first-child { fill: var(--night); } .srm-arc text { font: 600 13px/1 var(--body); fill: #fff; letter-spacing: .02em; }
+  .srm-over { fill: none; stroke: #fff; stroke-width: 1.5; } .srm-over .tip { fill: var(--srm-hot); stroke: none; } .srm-over .tip.quiet { fill: #a9babb; }
+  .srm-face circle { fill: var(--night); }
+  .srm-page { position: absolute; left: 0; top: 54px; transform: translate(-50%, -50%); filter: drop-shadow(-5px 4px 0 color-mix(in srgb, var(--srm-deep) 62%, transparent)); }
+  .srm-page span { display: block; font: 400 16px/24px var(--display); background: var(--srm-link); color: var(--ink); padding: 0 10px; white-space: nowrap; }
+
+  /* the list: a lead, the line along the circle, a dot and a plate for each choice */
+  .lead { fill: none; stroke: var(--srm-hot); stroke-width: 4; } .lead.quiet { stroke: #a9babb; } .run { fill: none; stroke: var(--srm-link); stroke-width: 3; }
+  .dot path { stroke: var(--srm-fog); stroke-width: 1.5; } .dot circle { fill: var(--srm-fog); }
+  .dot.on path { stroke: var(--srm-hot); stroke-width: 3; } .dot.on circle { fill: var(--srm-hot); } .dot.on.quiet path { stroke: #a9babb; } .dot.on.quiet circle { fill: #a9babb; } .dot.on .pip { fill: #fff; }
+  .srm-plates { position: absolute; left: 0; top: 0; }
+  .plate { position: absolute; width: max-content; transform: translateY(-50%); filter: drop-shadow(-6px 5px 0 color-mix(in srgb, var(--srm-deep) 62%, transparent)); animation: srm-flick 200ms steps(1) both; animation-delay: calc(var(--n) * 28ms); } .plate.set { animation: none; }
+  .plate.l { transform: translate(-100%, -50%); }
+  .plate b { display: flex; align-items: center; gap: 12px; max-width: 340px; font: 400 17px/30px var(--display); padding: 0 12px; background: var(--srm-fog); color: var(--ink); white-space: nowrap; }
+  .plate b small { font: 600 13px/30px var(--body); color: var(--soft); }
+  .plate:is(.no, .warn) b { background: var(--srm-stone); color: var(--soft); }
+  .plate.on { z-index: 2; } .plate.on b { background: var(--srm-hot); color: var(--srm-on-hot); font-size: 21px; line-height: 36px; padding-right: 30px; clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%); }
+  .plate.l.on b { padding: 0 12px 0 30px; clip-path: polygon(18px 0, 100% 0, 100% 100%, 18px 100%, 0 50%); } .plate.on b small { color: inherit; line-height: 36px; }
+  .plate.no.on b { background: var(--soft); color: #fff; }
+  .tell { position: absolute; z-index: 3; width: max-content; max-width: 300px; padding: 5px 12px 7px; background: var(--srm-deep); color: #fff; font: 500 14px/19px var(--body); filter: drop-shadow(-6px 5px 0 rgb(17 17 17 / .5)); } .tell:empty { display: none; }
+  .cap { position: absolute; left: 0; width: 320px; margin-left: -160px; display: grid; justify-items: center; filter: drop-shadow(-6px 5px 0 rgb(17 17 17 / .5)); } .cap.up { transform: translateY(-100%); }
+  .cap b { display: flex; gap: 12px; font: 400 21px/34px var(--display); padding: 0 16px; background: var(--srm-hot); color: var(--srm-on-hot); white-space: nowrap; } .cap b.no { background: var(--soft); color: #fff; } .cap small { font: 600 13px/34px var(--body); }
+  .cap p { margin: 0; padding: 5px 12px 7px; background: var(--srm-deep); color: #fff; font: 500 14px/19px var(--body); text-align: center; text-wrap: balance; }
+  &.fanned .srm-arc { visibility: hidden; }
+  .more { position: absolute; transform: translateY(-100%); font: 600 13px/20px var(--body); padding: 0 8px; background: var(--night); color: #fff; }
+  .tell.l { transform: translateX(-100%); } .more.l { transform: translate(-100%, -100%); }
+
+  .draw { stroke-dasharray: 1; animation: srm-draw 250ms var(--ease) both; }
+
+  /* in: lines strike the spot, slots are dealt clockwise and knock into place */
+  .srm-fan .slot { animation: srm-spread 220ms var(--snap) backwards, srm-show 1ms steps(1) backwards; animation-delay: calc(var(--n) * 10ms); } &.set .srm-fan .slot { animation: none; }
+  .wedge.press .face { animation: srm-print 220ms steps(1); }
+  .srm-cross { visibility: hidden; fill: none; stroke: var(--srm-fog); stroke-width: 2; } .srm-cross .hot { stroke: var(--srm-hot); stroke-width: 4; }
+  .in .srm-cross { visibility: visible; } .in .srm-cross path { stroke-dasharray: .35 2; animation: srm-strike 250ms var(--ease) both; }
+  .in .slot { animation: srm-deal 300ms var(--snap) backwards, srm-show 1ms steps(1) backwards; animation-delay: calc(50ms + var(--n) * 22ms); }
+  .in .srm-ghost .slot { animation-delay: calc(110ms + var(--n) * 22ms); }
+  .in :is(.srm-over, .srm-face) { animation: srm-lock 260ms var(--snap) both; }
+  .in :is(.srm-arc, .srm-page) { animation: srm-late 249ms steps(1) 190ms both; }
+  &.open .srm-dim { animation: srm-shade 166ms steps(2, jump-none); }
+  .turn :is(.srm-ring, .srm-ghost) { animation: srm-turn 260ms var(--snap); } .turn.back :is(.srm-ring, .srm-ghost) { animation-name: srm-turnback; }
+
+  /* out: slots fold back the other way, last one first */
+  &:is(.out, .fire) .slot:not(.pick) { animation: srm-fold 170ms cubic-bezier(.6, 0, 1, .6) both; animation-delay: calc((7 - var(--n)) * 11ms); }
+  &.out :is(.srm-over, .srm-face) { animation: srm-shut 250ms cubic-bezier(.6, 0, 1, .6) both; }
+  &:is(.out, .fire) :is(.srm-arc, .srm-page, .tell, .more, .cap), &.out .srm-under, &.fire .srm-face { visibility: hidden; }
+  &:is(.out, .fire) .srm-dim { animation: srm-shade 250ms steps(3, jump-none) reverse both; }
+  &.out .plate { animation: srm-gone 166ms steps(1) both; }
+
+  /* use: the chosen slot prints white, punches out, and is gone */
+  .slot.pick { animation: srm-punch 400ms both; }
+  .pick .wedge .face { animation: srm-print 400ms steps(1) both; } .pick .wedge .ico { animation: srm-line 400ms steps(1) both; } .pick .wedge :is(text, .f) { animation: srm-inkfill 400ms steps(1) both; }
+  &.fire .srm-over { animation: srm-recoil 330ms var(--ease) both; } &.fire .srm-under { animation: srm-blink 330ms steps(1) both; }
+  &.fire .plate:not(.on) { display: none; } &.fire .plate.on { animation: srm-stamp 400ms both; } &.fire .plate.on b { animation: srm-stampink 400ms steps(1) both; }
+
+  &.still, &.still * { animation: none !important; transition: none !important; } &.still:is(.out, .fire) { visibility: hidden; }
+}
+@keyframes srm-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes srm-flick { 0% { opacity: .5; } 33% { opacity: 0; } 66% { opacity: 1; } }
+@keyframes srm-late { 0% { opacity: 0; } 20% { opacity: .5; } 45% { opacity: 0; } 70% { opacity: 1; } }
+@keyframes srm-strike { from { stroke-dashoffset: .35; } to { stroke-dashoffset: -1; } }
+@keyframes srm-deal { from { transform: rotate(-64deg) scale(.38); } }
+@keyframes srm-spread { from { transform: rotate(-14deg) scale(.82); } }
+@keyframes srm-show { from { opacity: 0; } }
+@keyframes srm-lock { from { transform: rotate(-45deg) scale(2.3); } }
+@keyframes srm-shade { from { opacity: 0; } }
+@keyframes srm-turn { from { transform: rotate(-30deg); } }
+@keyframes srm-turnback { from { transform: rotate(30deg); } }
+@keyframes srm-fold { 96% { opacity: 1; } to { transform: rotate(-58deg) scale(.38); opacity: 0; } }
+@keyframes srm-shut { 98% { opacity: 1; } to { transform: rotate(45deg) scale(.1); opacity: 0; } }
+@keyframes srm-gone { 0% { opacity: 0; } 40% { opacity: .5; } 80%, 100% { opacity: 0; } }
+@keyframes srm-punch { 0% { transform: none; animation-timing-function: cubic-bezier(.16, 1, .3, 1); } 12% { transform: translate(calc(var(--ux) * -10px), calc(var(--uy) * -10px)); animation-timing-function: cubic-bezier(.16, 1, .3, 1); } 50% { transform: translate(calc(var(--ux) * 30px), calc(var(--uy) * 30px)); opacity: 1; animation-timing-function: steps(1); } 62% { opacity: 0; } 75% { opacity: 1; } 88%, 100% { transform: translate(calc(var(--ux) * 30px), calc(var(--uy) * 30px)); opacity: 0; } }
+@keyframes srm-print { 0% { fill: #fff; } 22% { fill: var(--srm-hot); } 62%, 100% { fill: #fff; } }
+@keyframes srm-inkfill { 0% { fill: var(--srm-deep); } 22% { fill: var(--srm-on-hot); } 62%, 100% { fill: var(--srm-deep); } }
+@keyframes srm-line { 0% { stroke: var(--srm-deep); } 22% { stroke: var(--srm-on-hot); } 62%, 100% { stroke: var(--srm-deep); } }
+@keyframes srm-recoil { 80% { opacity: 1; } to { transform: rotate(45deg) scale(1.9); opacity: 0; } }
+@keyframes srm-blink { 0% { opacity: 1; } 50% { opacity: 0; } 70% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes srm-stamp { 0% { translate: 0; animation-timing-function: cubic-bezier(.16, 1, .3, 1); } 55% { translate: calc(var(--s) * 34px) 0; opacity: 1; animation-timing-function: steps(1); } 66% { opacity: 0; } 78% { opacity: 1; } 90%, 100% { translate: calc(var(--s) * 34px) 0; opacity: 0; } }
+@keyframes srm-stampink { 0% { background: #fff; color: var(--srm-deep); } 22%, 100% { background: var(--srm-hot); color: var(--srm-on-hot); } }
+
+/* ---- Paper Wheel (t-wheel) has its own shape. Field is everything above. ---- */
+#srp-radial.t-wheel {
+  .srm-cross { display: none; }
+  .wedge .pic { fill: url(#srm-pic); opacity: var(--srm-pic, 0); pointer-events: none; }
+  .arcw { text-anchor: middle; } .wedge text.arcw { font-size: 14px; } .wedge text.arcw.small { font-size: 12px; letter-spacing: .02em; } .wedge text.arcw.small.dense { font-size: 10.5px; letter-spacing: 0; }
+}
+#srp-radial.t-wheel {
+  --display: "SRM Oswald", "SRM K2D", sans-serif; --body: "SRM Archivo Narrow", "SRM Plex Thai", sans-serif;
+  .srm-base .board { fill: var(--srm-ground); } .srm-base .rimline { fill: none; stroke: var(--srm-ink); stroke-width: 9; } .srm-base .hub { fill: var(--srm-band); }
+  .srm-ghost, .srm-fan .print { fill: #000; opacity: .16; }
+  .wedge .face { fill: var(--srm-ground); stroke: var(--srm-ink); stroke-width: 1.5; } .wedge .band { fill: var(--srm-band); stroke: var(--srm-ground); stroke-width: 1.5; }
+  .wedge text.arcw { font: 600 14px/1 var(--display); letter-spacing: .02em; fill: var(--srm-word); }
+  .srm-fan .wedge text.arcw { fill: var(--srm-ink); font-size: 12px; } .srm-fan .wedge text.arcw.dense { font-size: 10.5px; }
+  .wedge .ico { stroke: var(--srm-ink); } .wedge .ico .f { fill: var(--srm-ink); }
+  .wedge.hot .face { fill: var(--srm-window); } .wedge.hot .band { fill: var(--srm-ink); } .wedge.hot .ico { stroke: var(--srm-glyph-hot); } .wedge.hot .ico .f { fill: var(--srm-glyph-hot); }
+  .srm-fan .wedge.hot .face { fill: var(--srm-ink); } .srm-fan .wedge.hot text.arcw { fill: var(--srm-on-hot); } .srm-fan .wedge.hot .ico { stroke: var(--srm-on-hot); } .srm-fan .wedge.hot .ico .f { fill: var(--srm-on-hot); }
+  .wedge.lit .face { fill: var(--srm-band); } .wedge.lit text.arcw { fill: var(--srm-on-band); } .wedge.lit .ico { stroke: var(--srm-on-band); } .wedge.lit .ico .f { fill: var(--srm-on-band); }
+  .wedge.lit.hot .face { fill: var(--srm-ink); }
+  .wedge:is(.off, .empty) text.arcw { opacity: .55; } .wedge:is(.off, .empty).hot .face { fill: var(--srm-stone); }
+  .pin circle { fill: #b9bcb8; stroke: #3a3b36; stroke-width: 1.5; } .pin .pinhole { fill: #55574f; stroke: none; }
+  .srm-page { top: -190px; filter: drop-shadow(0 3px 2px rgb(0 0 0 / .2)); } .srm-page span { font: 600 15px/26px var(--display); letter-spacing: .04em; background: var(--srm-ground); color: var(--srm-ink); border: 1.5px solid var(--srm-ink); padding: 0 16px; clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%); }
+  .srm-arc path:first-child { fill: var(--srm-ink); } .srm-arc text { font: 600 14px/1 var(--display); letter-spacing: .03em; }
+  .plate { filter: drop-shadow(0 3px 2px rgb(0 0 0 / .22)); } .plate b { font: 600 17px/30px var(--display); letter-spacing: .02em; background: var(--srm-ground); color: var(--srm-ink); box-shadow: inset 0 0 0 1.5px var(--srm-ink); }
+  .plate b small { font: 500 13px/30px var(--body); color: #5b584f; } .plate:is(.no, .warn) b { background: var(--srm-stone); }
+  .plate.on b { background: var(--srm-ink); color: var(--srm-on-hot); box-shadow: none; } .plate.on b small { color: inherit; opacity: .8; }
+  .lead { stroke: var(--srm-band); } .run { stroke: var(--srm-ink); } .dot circle { fill: var(--srm-ground); stroke: var(--srm-ink); } .dot path { stroke: var(--srm-ink); } .dot.on circle { fill: var(--srm-band); } .dot.on path { stroke: var(--srm-band); }
+  .tell, .cap p { background: var(--srm-band); color: var(--srm-on-band); font: 500 14px/19px var(--body); filter: drop-shadow(0 3px 2px rgb(0 0 0 / .25)); }
+  .cap { filter: drop-shadow(0 3px 2px rgb(0 0 0 / .25)); } .cap b { font: 600 20px/34px var(--display); letter-spacing: .02em; background: var(--srm-ink); color: var(--srm-on-hot); }
+  .more { background: var(--srm-ink); }
+}
+#srp-radial.preview .srm-dim { display: none; }
+
+/* ---- the studio window: Foundry's own form look, so it follows the system and the UI theme ---- */
+.srm-studio .window-content { padding: 0; overflow: hidden; }
+.srm-studio-body { display: flex; height: 100%; min-height: 0; }
+.srm-studio-body .controls { width: 410px; flex-shrink: 0; overflow-y: auto; padding: 0.5rem 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; border-right: 1px solid var(--color-border, currentColor); }
+.srm-studio-body fieldset { display: flex; flex-direction: column; gap: 0.5rem; margin: 0; }
+.srm-studio-body .form-group > label { flex: 0 0 7.5rem; } .srm-studio-body .form-fields input[type=range] { flex: 1; } .srm-studio-body .range-value { min-width: 2.75rem; text-align: right; }
+.srm-studio-body .form-fields input[type=color] { flex: 0 0 2.5rem; height: var(--input-height, 28px); padding: 0; }
+.srm-studio-body .srm-seg { display: flex; gap: 0; } .srm-studio-body .srm-seg button { flex: 1; margin: 0; border-radius: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.srm-studio-body .srm-seg button:first-child { border-radius: 4px 0 0 4px; } .srm-studio-body .srm-seg button:last-child { border-radius: 0 4px 4px 0; }
+.srm-studio-body :is(.srm-seg, .srm-pals) button.active { background: var(--button-hover-background-color, var(--color-warm-2)); border-color: var(--button-hover-border-color, var(--color-border-highlight)); color: var(--button-hover-text-color, inherit); box-shadow: 0 0 0 1px var(--color-border-highlight, currentColor) inset; }
+.srm-studio-body .srm-pals { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.35rem; }
+.srm-studio-body .srm-pal { display: flex; align-items: center; gap: 0.5rem; justify-content: flex-start; margin: 0; padding: 0.25rem 0.5rem; height: auto; min-height: 2rem; text-align: left; }
+.srm-studio-body .srm-pal .strip { display: flex; flex: 0 0 auto; border: 1px solid var(--color-border, #0006); } .srm-studio-body .srm-pal .strip i { width: 0.8rem; height: 1.1rem; display: block; }
+.srm-studio-body .srm-adv { display: flex; align-items: center; gap: 0.5rem; justify-content: flex-start; } .srm-studio-body .srm-adv span { margin-left: auto; opacity: 0.75; }
+.srm-studio-body .srm-parts { display: flex; flex-direction: column; gap: 0.25rem; }
+.srm-studio-body .srm-part { display: flex; align-items: center; gap: 0.5rem; } .srm-studio-body .srm-part input[type=color] { width: 2.5rem; height: 1.6rem; padding: 0; } .srm-studio-body .srm-part em { margin-left: auto; font-style: normal; opacity: 0.7; font-size: var(--font-size-12, 12px); } .srm-studio-body .srm-part button { flex: 0 0 auto; width: auto; }
+.srm-studio-body .srm-row { display: flex; gap: 0.5rem; justify-content: flex-end; } .srm-studio-body .srm-row button { flex: 0 0 auto; width: auto; }
+.srm-studio-body .try { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.srm-studio-body .tabs { display: flex; gap: 0.5rem; align-items: center; padding: 0.5rem 0.75rem; } .srm-studio-body .tabs .srm-seg { flex: 0 0 18rem; } .srm-studio-body .tabs > button { width: auto; margin-left: auto; flex: 0 0 auto; }
+.srm-studio-body .srm-stage { flex: 1; position: relative; outline: none; background-color: #55624b; background-image: linear-gradient(#0000001f 1px, transparent 1px), linear-gradient(90deg, #0000001f 1px, transparent 1px); background-size: 64px 64px; }
+.srm-studio-body .srm-stage :is(.hint, .said) { position: absolute; left: 0.75rem; margin: 0; padding: 0.25rem 0.6rem; background: rgb(0 0 0 / .65); color: #fff; font-size: var(--font-size-13, 13px); } .srm-studio-body .srm-stage .hint { top: 0.6rem; } .srm-studio-body .srm-stage .said { bottom: 0.6rem; } .srm-studio-body .srm-stage .said:empty { display: none; }
+.srm-studio-body .form-footer { display: flex; gap: 0.5rem; padding: 0.5rem 0.75rem; margin: 0; } .srm-studio-body .form-footer button { flex: 1; }
+
+/* ---- each theme comes and goes its own way ---- */
+/* Paper Wheel: turned in by hand with a small overshoot, turned on and away when it closes */
+#srp-radial.t-wheel {
+  .in .slot, .in .srm-ghost .slot { animation: none; }
+  .in :is(.srm-base, .srm-ring, .srm-ghost, .srm-over) { animation: srm-wheel-in 520ms cubic-bezier(.3, 1.35, .5, 1) backwards; }
+  .in :is(.srm-arc, .srm-page) { animation: srm-wheel-tab 300ms 320ms cubic-bezier(.3, 1.35, .5, 1) backwards; }
+  &:is(.out, .fire) .slot:not(.pick) { animation: none; }
+  &.out :is(.srm-base, .srm-ring, .srm-ghost, .srm-over) { animation: srm-wheel-out 240ms cubic-bezier(.5, 0, .9, .5) both; }
+  &.fire :is(.srm-base, .srm-ring, .srm-ghost, .srm-over) { animation: srm-wheel-out 260ms 140ms cubic-bezier(.5, 0, .9, .5) both; }
+  .slot.pick { animation: srm-wheel-pick 380ms both; }
+  .srm-fan .slot { animation: srm-wheel-fan 320ms cubic-bezier(.3, 1.35, .5, 1) backwards; animation-delay: calc(var(--n) * 14ms); }
+  .turn :is(.srm-ring, .srm-ghost) { animation: srm-wheel-turn 420ms cubic-bezier(.3, 1.35, .5, 1); } .turn.back :is(.srm-ring, .srm-ghost) { animation-name: srm-wheel-turnback; }
+}
+@keyframes srm-wheel-in { from { transform: rotate(-100deg) scale(.86); opacity: 0; } 30% { opacity: 1; } }
+@keyframes srm-wheel-out { to { transform: rotate(70deg) scale(.86); opacity: 0; } }
+@keyframes srm-wheel-tab { from { translate: 0 16px; opacity: 0; } }
+@keyframes srm-wheel-pick { 30% { transform: scale(1.06); } 100% { transform: scale(1.06); opacity: 0; } }
+@keyframes srm-wheel-fan { from { transform: rotate(-24deg); opacity: 0; } }
+@keyframes srm-wheel-turn { from { transform: rotate(-45deg); } }
+@keyframes srm-wheel-turnback { from { transform: rotate(45deg); } }

@@ -1,0 +1,62 @@
+{
+  "id": "srp-radial-menu",
+  "title": "SRP Radial Menu",
+  "description": "Middle click a token or the map for a radial menu of actions, macros and table tools, in the colour of the acting character. Fabula Ultima (projectfu), D&D 5e (dnd5e 6) and Pathfinder 2e (pf2e 8).",
+  "version": "0.5.4",
+  "authors": [
+    {
+      "name": "srp.mango",
+      "url": "https://srpmango.com"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "projectfu",
+        "type": "system"
+      },
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "6.0"
+        }
+      },
+      {
+        "id": "pf2e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "8.0"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/menu.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "th",
+      "name": "ไทย",
+      "path": "lang/th.json"
+    }
+  ],
+  "url": "https://github.com/srpthemangoeater/srp-radial-menu",
+  "bugs": "https://github.com/srpthemangoeater/srp-radial-menu/issues",
+  "license": "LICENSE",
+  "readme": "https://github.com/srpthemangoeater/srp-radial-menu#readme",
+  "manifest": "https://github.com/srpthemangoeater/srp-radial-menu/releases/latest/download/module.json",
+  "download": "https://github.com/srpthemangoeater/srp-radial-menu/releases/download/v0.5.4/srp-radial-menu.zip"
+}
