@@ -32,6 +32,17 @@ In Foundry's **Add-on Modules** tab press **Install Module** and paste this into
 https://github.com/srpthemangoeater/srp-radial-menu/releases/latest/download/module.json
 ```
 
+## Compatibility
+
+| | Supported | Tested on |
+| --- | --- | --- |
+| **Foundry VTT** | 14 | 14.368, 14.369 |
+| **Fabula Ultima** (`projectfu`) | 5.0 | 5.0.0-rc.2 |
+| **D&D 5e** (`dnd5e`) | 6.0 and newer | 6.0.5, 6.0.6 |
+| **Pathfinder 2e** (`pf2e`) | 8.0 and newer | 8.5.1 |
+
+The menu needs one of these three systems. Foundry 13 and older are not supported. Foundry 15 has not been tried.
+
 ## License
 
 The code is under the [MIT License](LICENSE); the fonts in `fonts/` are under the SIL Open Font License, each with its own file. Made with the help of AI (Claude).
