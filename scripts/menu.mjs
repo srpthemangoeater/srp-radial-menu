@@ -288,7 +288,7 @@ export class RadialMenu {
       return;
     }
     if (m.pages.length < 2) return;
-    m.p = (m.p + d + m.pages.length) % m.pages.length; m.hot = m.item = m.pin = m.group = m.drawn = null; m.first = 0;
+    m.p = (m.p + d + m.pages.length) % m.pages.length; m.hot = m.item = m.pin = m.group = m.drawn = m.keyed = null; m.first = 0;
     this.drawRing(); this.drawHot(); this.flag(d > 0 ? ["turn"] : ["turn", "back"], 280);
   }
   /** Number keys: a slot first, then a place in its list. */

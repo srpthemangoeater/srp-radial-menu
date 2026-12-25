@@ -29,6 +29,17 @@ function frequency(item) {
 
 /* ---- spells: every castable one, from each spellcasting entry ---- */
 const ordinal = (rank) => (rank ? L("Rank", { n: rank }) : L("Cantrip"));
+/**
+ * The ranks a spell can be cast at from a spontaneous or flexible entry, the way pf2e's own sheet lists them: its own rank,
+ * and a signature spell also at every rank from its base up that has slots. A flexible caster casts only what is in the
+ * day's collection, which pf2e marks as signature too.
+ */
+export function ranksOf(spell, entry) {
+  const signature = !!spell.system.location?.signature, own = spell.rank;
+  if (!signature) return entry.isFlexible ? [] : [own];
+  const open = Array.from({ length: 10 }, (_, i) => i + 1).filter((n) => n >= spell.baseRank && entry.system.slots?.[`slot${n}`]?.max > 0);
+  return entry.isFlexible || open.includes(own) ? open : [own, ...open].sort((a, b) => a - b);
+}
 function spells(actor, go) {
   const out = [], focus = actor.system.resources?.focus;
   for (const entry of actor.spellcasting?.contents ?? []) {
@@ -51,8 +62,10 @@ function spells(actor, go) {
       if (s.isCantrip || s.atWill) { out.push(base); continue; }
       if (entry.isFocusPool || s.isFocusSpell) { out.push({ ...base, note: L("Focus"), warn: (focus?.value ?? 0) < 1 ? L("NoFocus") : null }); continue; }
       if (entry.isInnate) { const u = s.system.location?.uses; out.push({ ...base, note: u?.max ? `${ordinal(rank)} · ${u.value}/${u.max}` : base.note, warn: u?.max && u.value < 1 ? L("NoUses", { name: s.name }) : null }); continue; }
-      const slot = entry.system.slots?.[`slot${rank}`];
-      out.push({ ...base, note: slot?.max ? `${ordinal(rank)} · ${slot.value}/${slot.max}` : base.note, warn: slot?.max && slot.value < 1 ? L("NoSlots", { level: ordinal(rank) }) : null });
+      for (const n of ranksOf(s, entry)) {
+        const slot = entry.system.slots?.[`slot${n}`];
+        out.push({ ...base, rank: n, note: slot?.max ? `${ordinal(n)} · ${slot.value}/${slot.max}` : ordinal(n), warn: slot?.max && slot.value < 1 ? L("NoSlots", { level: ordinal(n) }) : null, run: cast(s, n) });
+      }
     }
   }
   return out.sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name));

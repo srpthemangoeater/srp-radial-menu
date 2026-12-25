@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { contrast } from "../scripts/colors.mjs";
-import { PALETTES, PRESETS, THEMES, cleanLook, colourOf, paint } from "../scripts/looks.mjs";
+import { PALETTES, PRESETS, THEMES, cleanLook, colourOf, paint, triggerFor } from "../scripts/looks.mjs";
 
 const bases = [...PRESETS.map((p) => p[1]), "#2fbf71", "#ffd42a", "#ffffff", "#000000", "#f9273c"];
 test("every theme gives the six colours the menu has always used", () => {
@@ -23,3 +23,8 @@ test("Default follows the character, My own colour follows the picked one", () =
   assert.equal(colourOf({ palettes: { wheel: "custom" }, one: "#123456", adv: {} }, "wheel", "#2fbf71").base, "#123456");
 });
 test("a saved look with a theme that is gone falls back to Field", () => { assert.equal(cleanLook({ theme: "gone", size: 80 }).theme, "field"); assert.equal(cleanLook({ theme: "gone", size: 80 }).size, 80); assert.equal(cleanLook({ theme: "wheel" }).theme, "wheel"); assert.deepEqual(Object.keys(THEMES), Object.keys(PALETTES)); });
+test("the key trigger falls back to the middle button for someone with no key set", () => {
+  assert.equal(triggerFor({ trigger: "key" }, false), "middle");
+  assert.equal(triggerFor({ trigger: "key" }, true), "key");
+  assert.equal(triggerFor({ trigger: "right" }, false), "right");
+});

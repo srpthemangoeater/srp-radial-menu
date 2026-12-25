@@ -4,7 +4,7 @@ import { ID, L, chooseMacro, dropMacro, gmTable, macroPage, playerTable, setMacr
 import * as projectfu from "./systems/projectfu.mjs";
 import * as dnd5e from "./systems/dnd5e.mjs";
 import * as pf2e from "./systems/pf2e.mjs";
-import { DEFAULT_LOOK, colourOf, currentLook } from "./looks.mjs";
+import { DEFAULT_LOOK, colourOf, currentLook, triggerFor } from "./looks.mjs";
 import { Studio } from "./studio.mjs";
 
 /** One file per game system; the menu itself knows none of them. */
@@ -18,7 +18,7 @@ let look = DEFAULT_LOOK, preview = null;
 const active = () => preview?.look ?? look;
 /** Does this press open the menu, with this look's button? */
 function fires(e, l = look) {
-  const t = l.trigger;
+  const t = triggerFor(l, !!game.keybindings.get(ID, "open")?.length);
   return (t === "middle" && e.button === 1) || (t === "right" && e.button === 2 && !e.altKey) || (t === "shift" && e.button === 0 && e.shiftKey) || (t === "back" && e.button === 3) || (t === "forward" && e.button === 4);
 }
 /** A saved look as the menu takes it. */
@@ -184,7 +184,7 @@ Hooks.once("init", () => {
   game.settings.registerMenu(ID, "studio", { name: "SRM.Studio.Menu", label: "SRM.Studio.Open", hint: "SRM.Studio.MenuHint", icon: "fa-solid fa-circle-dot", type: Studio, restricted: false });
   game.keybindings.register(ID, "open", {
     name: "SRM.Settings.key", hint: "SRM.Settings.keyHint", editable: [],
-    onDown: () => { if (menu.isOpen) menu.close(); else if (openAt(...pointer, document.elementFromPoint(...pointer))) press = pointer; return true; },
+    onDown: () => { if (!menu) return false; if (menu.isOpen) menu.close(); else if (openAt(...pointer, document.elementFromPoint(...pointer))) press = pointer; return true; },
     onUp: () => { if (press) release(...pointer); return true; },
   });
 });

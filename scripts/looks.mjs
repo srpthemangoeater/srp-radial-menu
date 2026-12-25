@@ -10,6 +10,8 @@ export const THEMES = {
   wheel: { name: "Paper Wheel", font: "condensed" },
 };
 export const DEFAULT_LOOK = { theme: "field", palettes: { field: "default", wheel: "default" }, one: "#1f6fb8", tint: 7, adv: {}, pic: "theme", picPath: "", picStrength: 100, size: 100, motion: "on", trigger: "middle", hold: false };
+/** The button that opens the menu for this person. A GM's "key" look comes without the key, so the middle button stays until one is set. */
+export const triggerFor = (look, hasKey) => (look.trigger === "key" && !hasKey ? "middle" : look.trigger);
 export const TRIGGERS = ["middle", "right", "shift", "back", "forward", "key"];
 /**
  * Colour sets per theme. "default" follows the acting character; "custom" is one colour of your own; the rest are fixed sets.

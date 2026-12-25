@@ -1,6 +1,6 @@
 /** The studio: one window to choose the look and the button, with the menu to try on the right. */
 import { ID, L } from "./pages.mjs";
-import { DEFAULT_LOOK, PALETTES, PARTS, THEMES, TRIGGERS, cleanLook, colourOf, currentLook, paint, saveLook } from "./looks.mjs";
+import { DEFAULT_LOOK, PALETTES, PARTS, THEMES, TRIGGERS, cleanLook, colourOf, currentLook, paint, saveLook, triggerFor } from "./looks.mjs";
 import { FOE, normalize } from "./colors.mjs";
 
 const { ApplicationV2 } = foundry.applications.api;
@@ -50,7 +50,7 @@ export class Studio extends ApplicationV2 {
     const strip = (c) => [c.fog, c.hot, c.deep, c.link, c.band ?? c.stone].map((x) => `<i style="background:${x}"></i>`).join("");
     const card = (id, name, c) => `<button type="button" class="srm-pal${pal === id ? " active" : ""}" data-palette="${id}" aria-pressed="${pal === id}"><span class="strip">${strip(c)}</span><span>${esc(name)}</span></button>`;
     const cards = [card("default", L("Studio.PalDefault"), paint(th, this.accent(), d.tint / 100)), ...PALETTES[th].map(([id, n, base, o]) => card(id, n, paint(th, base, d.tint / 100, o ?? {}))), card("custom", L("Studio.PalCustom"), paint(th, d.one, d.tint / 100))];
-    const keys = game.keybindings.get(ID, "open")?.map((b) => b.key.replace(/^Key|^Digit/, "")).join(", ") || L("Studio.NoKey");
+    const bound = game.keybindings.get(ID, "open")?.map((b) => b.key.replace(/^Key|^Digit/, "")).join(", "), keys = bound || L("Studio.NoKey"), opens = triggerFor(d, !!bound), locked = !gm && !game.settings.get(ID, "playersChoose");
     const el = document.createElement("div");
     el.className = "srm-studio-body";
     el.innerHTML = `
@@ -79,8 +79,8 @@ export class Studio extends ApplicationV2 {
       </div>
       <div class="try">
         <div class="tabs">${seg("who", [["me", L("Studio.AsMe")], ["foe", L("Studio.AsFoe")]], this.who)}<button type="button" data-again><i class="fa-solid fa-rotate-right"></i> ${L("Studio.Again")}</button></div>
-        <div class="srm-stage" tabindex="0"><p class="hint">${L("Studio.StageHint", { how: d.trigger === "key" ? L("Studio.PressKey", { key: keys }) : L(`Studio.Trigger.${d.trigger}`) })}</p><p class="said"></p></div>
-        <footer class="form-footer"><button type="button" data-reset><i class="fa-solid fa-arrow-rotate-left"></i> ${L("Studio.Reset")}</button><button type="button" data-save><i class="fa-solid fa-floppy-disk"></i> ${L("Studio.Save")}</button></footer>
+        <div class="srm-stage" tabindex="0"><p class="hint">${L("Studio.StageHint", { how: opens === "key" ? L("Studio.PressKey", { key: keys }) : L(`Studio.Trigger.${opens}`) })}</p><p class="said"></p></div>
+        <footer class="form-footer"><button type="button" data-reset><i class="fa-solid fa-arrow-rotate-left"></i> ${L("Studio.Reset")}</button>${locked ? `<p class="hint">${L("Studio.Locked")}</p>` : ""}<button type="button" data-save ${locked ? "disabled" : ""}><i class="fa-solid fa-floppy-disk"></i> ${L("Studio.Save")}</button></footer>
       </div>`;
     return el;
   }

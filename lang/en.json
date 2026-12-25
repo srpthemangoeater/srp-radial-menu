@@ -296,6 +296,7 @@
       "StageHint": "{how} on this map to open the menu. Nothing here touches the game.",
       "Me": "You",
       "Reset": "Back to the default look",
+      "Locked": "The GM sets the look for everyone here. You can try things out, but not save.",
       "Save": "Save",
       "Saved": "Your radial menu look is saved.",
       "SavedAll": "Saved as everyone's radial menu look.",
